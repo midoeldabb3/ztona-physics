@@ -485,8 +485,9 @@ html[data-theme="dark"] .rev-line.good{color:#6fe0b4}
 .loading,.empty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:60px 16px;color:var(--muted);font-size:13px;text-align:center}
 .spinner{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--line-strong);border-top-color:var(--cyan);animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.reveal{opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.reveal.in{opacity:1;transform:none}
+.reveal{opacity:1;transform:none}
+.reveal.in{animation:revealIn .55s var(--ease) both}
+@keyframes revealIn{from{opacity:.001;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}}
 
 /* review mode — hide explanation, keep ztona + exam */
