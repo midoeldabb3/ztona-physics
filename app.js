@@ -1,5 +1,8 @@
 /* زتونة الفيزياء — app */
 (function () {
+  var LESSON = window.__LESSON__ || null;
+  var PAGES = null;
+  function homeHref() { return LESSON ? "index.html" : "#/"; }
   "use strict";
 
   var app = document.getElementById("app");
@@ -404,7 +407,7 @@
     foot.appendChild(btn);
     if (l.exam && l.exam.length) {
       var examLink = el("a", "done-btn exam-btn");
-      examLink.href = "#/unit/" + unit.id + "/" + l.id + "/exam";
+      examLink.href = LESSON ? "#exam" : "#/unit/" + unit.id + "/" + l.id + "/exam";
       var rec = loadExams()[key];
       examLink.innerHTML = rec && rec.submitted
         ? '<span class="tick">🎯</span> امتحانك: ' + ar(rec.score) + " من " + ar(rec.total)
@@ -439,7 +442,7 @@
     document.title = "زتونة · " + unit.title;
     var hero = el("section", "unit-hero reveal");
     hero.innerHTML =
-      '<div class="breadcrumb"><a href="#/">الوحدات</a><span>›</span><span>' + unit.label + "</span></div>" +
+      '<div class="breadcrumb"><a href="' + homeHref() + '">الوحدات</a><span>›</span><span>' + unit.label + "</span></div>" +
       '<p class="part">' + unit.part + "</p>" +
       "<h1>" + unit.title + "</h1>" +
       '<p class="tagline">' + unit.tagline + "</p>";
@@ -447,6 +450,23 @@
 
     var nav = el("nav", "lesson-nav");
     nav.setAttribute("aria-label", "فصول الوحدة");
+    if (LESSON && PAGES) {
+      PAGES.pages.filter(function (p) { return String(p.unit) === String(unit.id); }).forEach(function (p, i) {
+        var a2 = el("a", "");
+        a2.href = p.page;
+        if (p.pid === LESSON) { a2.classList.add("active"); a2.setAttribute("aria-current", "page"); }
+        a2.textContent = ar(i + 1) + ". " + shortTitle(p.title);
+        nav.appendChild(a2);
+      });
+      app.appendChild(nav);
+      unit.lessons.forEach(function (l, i) { app.appendChild(buildLesson(unit, l, i)); });
+      var tip0 = el("div", "block reveal");
+      tip0.innerHTML = '<p class="tip">الزتونة معمولة من كتاب الوزارة، فصل فصل. لو حاجة مش مطابقة لكتابك، ارجع لصفحة الكتاب قبل ما تحفظها.</p>';
+      app.appendChild(tip0);
+      revealAll();
+      updateProgress(unit);
+      return;
+    }
     unit.lessons.forEach(function (l, i) {
       var a = el("a", "");
       a.href = "#/unit/" + unit.id + "/" + l.id;
@@ -719,7 +739,7 @@
       '<div class="exam-actions">' +
         (wrong.length ? '<a class="btn-primary" href="#review">شوف غلطاتك</a>' : "") +
         '<button type="button" class="btn-ghost" id="retryExam">أعد الامتحان</button>' +
-        '<a class="btn-ghost" href="#/unit/' + unit.id + '">ارجع للفصل</a></div></div>';
+        '<a class="btn-ghost" href="' + (LESSON ? "index.html" : "#/unit/" + unit.id) + '">ارجع للفصل</a></div></div>';
     app.appendChild(res);
 
     if (wrong.length) {
@@ -737,7 +757,7 @@
             (owhy ? '<p class="rev-why-opt">' + owhy + "</p>" : "") +
             '<div class="rev-line good"><span class="mark v">✓</span><span><b>الصح:</b> ' + item.o[item.a] + "</span></div>" +
             '<p class="rev-why">' + item.why + "</p>" +
-            '<a class="rev-link" href="#/unit/' + unit.id + "/" + lesson.id + '">راجع الفصل</a>' +
+            '<a class="rev-link" href="' + (LESSON ? "#lesson-" + lesson.id : "#/unit/" + unit.id + "/" + lesson.id) + '">راجع الفصل</a>' +
             "</article>";
         }).join("");
       app.appendChild(rv);
@@ -759,6 +779,7 @@
   function route() {
     stopTick();
     var parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+    if (LESSON && parts[0] === "exam") { if (state.unit) renderExam(state.unit, state.unit.lessons[0]); return; }
     if (parts[0] === "unit" && parts[1] && parts[2] && parts[3] === "exam") renderExamRoute(parts[1], parts[2]);
     else if (parts[0] === "unit" && parts[1]) renderUnit(parts[1]);
     else renderHome();
@@ -768,6 +789,30 @@
     initTheme();
     initReview();
     loadDone();
+    if (LESSON) {
+      fetch("lesson-pages.json", { cache: "no-cache" })
+        .then(function (r) { return r.json(); })
+        .then(function (map) {
+          PAGES = map;
+          var pg = (map.pages || []).filter(function (p) { return p.pid === LESSON; })[0];
+          if (!pg) throw new Error("lesson not found");
+          return fetch(pg.file, { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (data) {
+            state.index = { units: [] };
+            state.unit = deepFmt(data);
+            document.title = "زتونة · " + state.unit.lessons[0].title;
+            window.addEventListener("hashchange", route);
+            paintUnit(state.unit);
+            if (location.hash) route();
+          });
+        })
+        .catch(function (e) {
+          app.innerHTML = '<div class="empty">مش قادر أحمل الدرس.<br><small>' + e.message + "</small></div>";
+        });
+      return;
+    }
+    var oldMap = { l1: "ch1-l1.html", l2: "ch2-l1.html" };
+    var om = location.hash.match(/^#\/?(?:unit\/\d+\/)?(l\d)$/);
+    if (om && oldMap[om[1]]) { location.replace(oldMap[om[1]]); return; }
     fetch("units.json", { cache: "no-cache" })
       .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
       .then(function (idx) {

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0c1b33" />
+<title>زتونة الفيزياء — تالتة ثانوي</title>
+<meta name="description" content="زتونة الفيزياء للصف الثالث الثانوي: كل فكرة بتبدأ من الرسمة، والقانون بيجي منين وليه، مثال محلول، وامتحان بأسئلة اختيارية لكل درس." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c1b33'/%3E%3Ctext x='32' y='46' font-family='serif' font-size='36' font-weight='700' fill='%235eead4' text-anchor='middle'%3E%D9%81%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css?v=8" />
+<script>
+  try {
+    var t = localStorage.getItem("fztona.theme");
+    if (!t) t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+</head>
+<body>
+<div class="orbs" aria-hidden="true">
+  <span class="orb orb-1"></span>
+  <span class="orb orb-2"></span>
+  <span class="orb orb-3"></span>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="#/">
+    <span class="brand-mark">ف</span>
+    <span class="brand-text">
+      <strong>زتونة</strong>
+      <small>فيزياء · تالتة ثانوي</small>
+    </span>
+  </a>
+  <div class="topbar-actions">
+    <div class="progress-chip" id="progressChip" hidden>
+      <svg viewBox="0 0 36 36" class="ring" aria-hidden="true">
+        <circle class="ring-bg" cx="18" cy="18" r="15.5"></circle>
+        <circle class="ring-fg" id="ringFg" cx="18" cy="18" r="15.5"></circle>
+      </svg>
+      <span id="progressText">٠٪</span>
+    </div>
+    <button class="icon-btn" id="reviewToggle" type="button" aria-pressed="false" title="وضع المراجعة السريعة">
+      <span class="lbl">مراجعة سريعة</span>
+    </button>
+    <button class="icon-btn square" id="themeToggle" type="button" title="الوضع الليلي" aria-label="تبديل الوضع الليلي"></button>
+  </div>
+</header>
+
+<main id="app" class="app"></main>
+
+<section class="other-subjects" aria-labelledby="otherTitle">
+  <div class="other-inner">
+    <h2 class="other-title" id="otherTitle">باقي المواد</h2>
+    <div class="other-grid">
+      <a class="subject-card" href="https://midoeldabb3.github.io/ztona/" target="_blank" rel="noopener" aria-label="زتونة كيميا — شرح وأسئلة وامتحانات تالتة ثانوي، يفتح في تاب جديد">
+        <span class="subject-body">
+          <span class="subject-kicker">مادة تانية</span>
+          <span class="subject-name">زتونة كيميا</span>
+          <span class="subject-desc">شرح وأسئلة وامتحانات — تالتة ثانوي</span>
+          <span class="subject-go">افتح الموقع</span>
+        </span>
+        <span class="subject-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p class="footer-line">زتونة الفيزياء — تفهم، مش تحفظ.</p>
+    <p class="footer-sub">المحتوى متطابق مع كتاب الوزارة، الفيزياء للصف الثالث الثانوي ٢٠٢٦/٢٠٢٧ — الترم الأول.</p>
+  </div>
+</footer>
+
+<script>window.__LESSON__="ch1-l2";</script>
+<script src="app.js?v=3"></script>
+</body>
+</html>

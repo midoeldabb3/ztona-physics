@@ -1,0 +1,81 @@
+{
+ "pages": [
+  {
+   "pid": "ch1-l1",
+   "unit": "1",
+   "title": "شدة التيار الكهربي وفرق الجهد والقوة الدافعة",
+   "file": "ch1-l1.json",
+   "page": "ch1-l1.html"
+  },
+  {
+   "pid": "ch1-l2",
+   "unit": "1",
+   "title": "المقاومة وقانون أوم",
+   "file": "ch1-l2.json",
+   "page": "ch1-l2.html"
+  },
+  {
+   "pid": "ch1-l3",
+   "unit": "1",
+   "title": "المقاومة النوعية والتوصيلية الكهربية",
+   "file": "ch1-l3.json",
+   "page": "ch1-l3.html"
+  },
+  {
+   "pid": "ch1-l4",
+   "unit": "1",
+   "title": "توصيل المقاومات: توالي وتوازي",
+   "file": "ch1-l4.json",
+   "page": "ch1-l4.html"
+  },
+  {
+   "pid": "ch1-l5",
+   "unit": "1",
+   "title": "الدائرة المغلقة وقانونا كيرتشوف",
+   "file": "ch1-l5.json",
+   "page": "ch1-l5.html"
+  },
+  {
+   "pid": "ch2-l1",
+   "unit": "1",
+   "title": "المجال المغناطيسي للتيار: تجربة أورستد والسلك المستقيم",
+   "file": "ch2-l1.json",
+   "page": "ch2-l1.html"
+  },
+  {
+   "pid": "ch2-l2",
+   "unit": "1",
+   "title": "الملف الدائري: المجال في المركز",
+   "file": "ch2-l2.json",
+   "page": "ch2-l2.html"
+  },
+  {
+   "pid": "ch2-l3",
+   "unit": "1",
+   "title": "الملف اللولبي: مجال منتظم من جوه",
+   "file": "ch2-l3.json",
+   "page": "ch2-l3.html"
+  },
+  {
+   "pid": "ch2-l4",
+   "unit": "1",
+   "title": "القوة على سلك وعزم الازدواج على ملف",
+   "file": "ch2-l4.json",
+   "page": "ch2-l4.html"
+  },
+  {
+   "pid": "ch2-l5",
+   "unit": "1",
+   "title": "أجهزة القياس: الجلفانومتر والأميتر والفولتميتر",
+   "file": "ch2-l5.json",
+   "page": "ch2-l5.html"
+  },
+  {
+   "pid": "ch2-l6",
+   "unit": "1",
+   "title": "الأوميتر: مقاومة بتتقري من التدريج",
+   "file": "ch2-l6.json",
+   "page": "ch2-l6.html"
+  }
+ ]
+}
