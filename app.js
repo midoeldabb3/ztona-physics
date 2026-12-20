@@ -154,7 +154,7 @@
         "<p>" + u.summary + "</p>" +
         '<div class="meta">' +
           (ready
-            ? '<span class="pill ready">جاهز</span><span>' + ar(u.lessons) + ' فصول</span><span class="arrow">افتح الوحدة ←</span>'
+            ? '<span class="pill ready">جاهز</span><span>' + ar(u.lessons) + (u.total && u.total > u.lessons ? " من " + ar(u.total) : "") + ' فصول</span><span class="arrow">افتح الوحدة ←</span>'
             : '<span class="pill soon">قريبًا</span><span>لسه مش منشورة</span>') +
         "</div>";
       grid.appendChild(card);
@@ -383,13 +383,19 @@
     btn.setAttribute("aria-pressed", state.done[key] ? "true" : "false");
     btn.innerHTML = '<span class="tick">' + (state.done[key] ? "✓" : "○") + "</span>" + (state.done[key] ? "خلصت الفصل" : "علّم إنك خلصت");
     foot.appendChild(btn);
-    var examLink = el("a", "done-btn exam-btn");
-    examLink.href = "#/unit/" + unit.id + "/" + l.id + "/exam";
-    var rec = loadExams()[key];
-    examLink.innerHTML = rec && rec.submitted
-      ? '<span class="tick">🎯</span> امتحانك: ' + ar(rec.score) + " من " + ar(rec.total)
-      : '<span class="tick">✎</span> امتحن نفسك';
-    foot.appendChild(examLink);
+    if (l.exam && l.exam.length) {
+      var examLink = el("a", "done-btn exam-btn");
+      examLink.href = "#/unit/" + unit.id + "/" + l.id + "/exam";
+      var rec = loadExams()[key];
+      examLink.innerHTML = rec && rec.submitted
+        ? '<span class="tick">🎯</span> امتحانك: ' + ar(rec.score) + " من " + ar(rec.total)
+        : '<span class="tick">✎</span> امتحن نفسك';
+      foot.appendChild(examLink);
+    } else {
+      var soonTag = el("span", "done-btn soon-tag");
+      soonTag.innerHTML = '<span class="tick">◷</span> امتحان الفصل ده قريبًا';
+      foot.appendChild(soonTag);
+    }
     var cnt = el("span", "count");
     cnt.textContent = ar(i + 1) + " من " + ar(unit.lessons.length);
     foot.appendChild(cnt);
@@ -430,9 +436,22 @@
       a.textContent = ar(i + 1) + ". " + shortTitle(l.title);
       nav.appendChild(a);
     });
+    (unit.soon || []).forEach(function (s2) {
+      var chip = el("span", "soon-chip");
+      chip.textContent = s2.num + " · قريبًا";
+      nav.appendChild(chip);
+    });
     app.appendChild(nav);
 
     unit.lessons.forEach(function (l, i) { app.appendChild(buildLesson(unit, l, i)); });
+
+    (unit.soon || []).forEach(function (s2, i) {
+      var card = el("div", "block soon-block reveal");
+      card.innerHTML = '<div class="block-head">' + ico("alert") + "<h3>" + s2.num + " · " + s2.title + "</h3>" +
+        '<p class="hint">قريبًا</p></div>' +
+        '<p class="tip">' + (s2.note || "") + " المحتوى ده لسه بيتكتب من كتاب الوزارة، وهينزل بنفس الشكل: مخططات متحركة، قانون منين وليه، مثال محلول، وامتحان ٢٠ سؤال.</p>";
+      app.appendChild(card);
+    });
 
     var tip = el("div", "block reveal");
     tip.innerHTML = '<p class="tip">الزتونة معمولة من كتاب الوزارة، فصل فصل. لو حاجة مش مطابقة لكتابك، ارجع لصفحة الكتاب قبل ما تحفظها.</p>';
