@@ -713,7 +713,7 @@
           var pickTxt = picked === undefined ? "مش جاوبت" : item.o[picked];
           var owhy = item.owhy && picked !== undefined ? item.owhy[picked] : "";
           return '<article class="rev">' +
-            '<div class="rev-q"><span class="qx-n">' + ar(i + 1) + "</span><p>" + item.q + "</p></div>" +
+            '<div class="rev-q"><span class="qx-n">سؤال ' + ar(i + 1) + "</span><p>" + item.q + "</p></div>" +
             '<div class="rev-line bad"><span class="mark x">✕</span><span><b>إجابتك:</b> ' + pickTxt + "</span></div>" +
             (owhy ? '<p class="rev-why-opt">' + owhy + "</p>" : "") +
             '<div class="rev-line good"><span class="mark v">✓</span><span><b>الصح:</b> ' + item.o[item.a] + "</span></div>" +

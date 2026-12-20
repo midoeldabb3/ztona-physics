@@ -436,7 +436,7 @@ html[data-theme="dark"] .qdot.done{color:var(--cyan)}
 .exam-list{display:grid;gap:10px}
 .qx{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 13px 11px;box-shadow:var(--shadow-sm);scroll-margin-top:120px}
 .qx-h{display:flex;gap:8px;align-items:flex-start;margin-bottom:9px}
-.qx-n{flex:0 0 auto;width:23px;height:23px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:600;font-family:var(--font-display);background:var(--navy-2);color:#d9f7fb}
+.qx-n{flex:0 0 auto;padding:4px 8px;border-radius:7px;display:inline-flex;align-items:center;white-space:nowrap;font-size:11px;font-weight:600;font-family:var(--font-display);background:var(--navy-2);color:#d9f7fb}
 .qx-h p{margin:0;font-size:13px;line-height:1.9;font-weight:500}
 .opts{display:grid;gap:6px}
 .opt{
