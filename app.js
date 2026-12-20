@@ -460,6 +460,13 @@
         nav.appendChild(a2);
       });
       app.appendChild(nav);
+      var cur = nav.querySelector("a.active");
+      if (cur) {
+        try { cur.scrollIntoView({ inline: "center", block: "nearest" }); } catch (e) {}
+        requestAnimationFrame(function () {
+          try { cur.scrollIntoView({ inline: "center", block: "nearest" }); } catch (e) {}
+        });
+      }
       unit.lessons.forEach(function (l, i) { app.appendChild(buildLesson(unit, l, i)); });
       var tip0 = el("div", "block reveal");
       tip0.innerHTML = '<p class="tip">الزتونة معمولة من كتاب الوزارة، فصل فصل. لو حاجة مش مطابقة لكتابك، ارجع لصفحة الكتاب قبل ما تحفظها.</p>';
