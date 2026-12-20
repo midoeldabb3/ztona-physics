@@ -187,7 +187,7 @@
       '<span class="fig-title">' + f.title + '</span></figcaption>' +
       '<div class="fig-canvas" data-fig="' + f.id + '">' + f.svg + "</div>" +
       '<div class="fig-steps">' +
-        '<p class="fig-step-text" data-step-text>' + (f.steps && f.steps[0] ? f.steps[0].t : (f.caption || "")) + "</p>" +
+        '<p class="fig-step-text" data-step-text>' + fmt(f.steps && f.steps[0] ? f.steps[0].t : (f.caption || "")) + "</p>" +
         '<div class="fig-ctrl">' +
           '<button type="button" class="fbtn" data-act="next">الخطوة اللي بعدها</button>' +
           '<span class="fig-count" data-step-count></span>' +
@@ -207,7 +207,7 @@
       clearHl();
       var st = steps[i] || {};
       if (st.hl) { try { $$(st.hl, canvas).forEach(function (n) { n.classList.add("hl"); }); } catch (e) {} }
-      textEl.textContent = st.t || "";
+      textEl.innerHTML = fmt(st.t || "");
       textEl.classList.remove("pop"); void textEl.offsetWidth; if (animate) textEl.classList.add("pop");
       countEl.textContent = ar(i + 1) + " / " + ar(steps.length);
       wrap.querySelector('[data-act="next"]').disabled = i >= steps.length - 1;
