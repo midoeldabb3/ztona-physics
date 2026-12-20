@@ -327,7 +327,7 @@ html[data-theme="dark"] .fig-num{color:var(--cyan)}
 .law .table-wrap{margin-top:4px}
 .law table{width:100%;border-collapse:collapse;font-size:13px;color:#e6f0fb}
 .law th,.law td{padding:9px 9px;text-align:start;border-bottom:1px solid rgba(255,255,255,.16);vertical-align:middle;line-height:1.7}
-.law th{font-weight:700;color:#f4f9ff;font-size:12.6px;background:rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.30);white-space:nowrap}
+.law th{font-weight:700;color:#f4f9ff;font-size:12.6px;background:rgba(6,20,38,.55);border-bottom:1px solid rgba(255,255,255,.26);white-space:nowrap}
 .law tr:last-child td{border-bottom:none}
 .law .ltr{direction:ltr;text-align:right;font-family:var(--font-display)}
 
