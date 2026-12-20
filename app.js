@@ -121,11 +121,12 @@
     var txt = document.getElementById("progressText");
     if (!chip) return;
     if (!unit) { chip.hidden = true; return; }
-    chip.hidden = false;
     var total = (unit.lessons || []).length || 1;
     var done = 0;
     (unit.lessons || []).forEach(function (l) { if (state.done[unit.id + ":" + l.id]) done++; });
     var pct = Math.round((done / total) * 100);
+    /* hide the chip entirely at 0% — an empty ring reads as broken, not as zero */
+    chip.hidden = pct === 0;
     if (ring) ring.style.strokeDashoffset = String(97.4 - (97.4 * pct) / 100);
     if (txt) txt.textContent = ar(pct) + "٪";
   }
