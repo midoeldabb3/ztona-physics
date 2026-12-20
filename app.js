@@ -43,12 +43,31 @@
 
   /* formulas wrapped in [[...]] render as isolated LTR spans */
   function fmt(t) { return String(t).replace(/\[\[(.+?)\]\]/g, '<span class="f">$1</span>'); }
+  var SUB_RE = /([A-Za-z\u0391-\u03C9\u03B5\u0394\u03A6\u03A9\u00B5\u0621-\u064A])_([A-Za-z0-9\u0621-\u064A]+)/g;
+  function subHtml(t) { return String(t).replace(SUB_RE, "$1<sub>$2</sub>"); }
+  function subSvg(svg) {
+    return String(svg)
+      .replace(/\[\[(.+?)\]\]/g, "$1")
+      .replace(/>([^<>]*)</g, function (m, inner) {
+        return ">" + inner.replace(SUB_RE, '$1<tspan baseline-shift="sub" font-size="70%">$2</tspan>') + "<";
+      });
+  }
+  function prepData(o) {
+    if (typeof o === "string") return subHtml(o);
+    if (Array.isArray(o)) return o.map(prepData);
+    if (o && typeof o === "object") {
+      var out = {};
+      for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) out[k] = (k === "svg") ? o[k] : prepData(o[k]);
+      return out;
+    }
+    return o;
+  }
   function deepFmt(o) {
-    if (typeof o === "string") return fmt(o);
+    if (typeof o === "string") return subHtml(fmt(o));
     if (Array.isArray(o)) return o.map(deepFmt);
     if (o && typeof o === "object") {
       var out = {};
-      for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) out[k] = deepFmt(o[k]);
+      for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) out[k] = (k === "svg") ? o[k] : deepFmt(o[k]);
       return out;
     }
     return o;
@@ -185,7 +204,7 @@
     wrap.innerHTML =
       '<figcaption class="fig-head"><span class="fig-num">مخطط ' + ar(f.n || 1) + '</span>' +
       '<span class="fig-title">' + f.title + '</span></figcaption>' +
-      '<div class="fig-canvas" data-fig="' + f.id + '">' + f.svg + "</div>" +
+      '<div class="fig-canvas" data-fig="' + f.id + '">' + subSvg(f.svg) + "</div>" +
       '<div class="fig-steps">' +
         '<p class="fig-step-text" data-step-text>' + fmt(f.steps && f.steps[0] ? f.steps[0].t : (f.caption || "")) + "</p>" +
         '<div class="fig-ctrl">' +

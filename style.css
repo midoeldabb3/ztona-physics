@@ -354,6 +354,7 @@ html[data-theme="dark"] .ex-ans span{color:var(--cyan)}
 .sq-model{margin-top:9px;border-top:1px dashed var(--line-strong);padding-top:9px}
 .sq-model p{margin:0;font-size:12.7px;line-height:1.95}
 
+sub{font-size:.68em;vertical-align:baseline;position:relative;top:.28em;line-height:0}
 .f{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:var(--font-display);font-size:.96em;letter-spacing:0}
 .zlist b,.why b{font-weight:600;color:var(--ink)}
 /* tables */
