@@ -76,6 +76,90 @@
    "title": "الأوميتر: مقاومة بتتقري من التدريج",
    "file": "ch2-l6.json",
    "page": "ch2-l6.html"
+  },
+  {
+   "pid": "ch3-l1",
+   "unit": "1",
+   "title": "ظاهرة الحث وقانون فاراداي وقاعدة لنز",
+   "file": "ch3-l1.json",
+   "page": "ch3-l1.html"
+  },
+  {
+   "pid": "ch3-l2",
+   "unit": "1",
+   "title": "القوة الدافعة المستحثة في سلك متحرك",
+   "file": "ch3-l2.json",
+   "page": "ch3-l2.html"
+  },
+  {
+   "pid": "ch3-l3",
+   "unit": "1",
+   "title": "الحث الذاتي والحث المتبادل",
+   "file": "ch3-l3.json",
+   "page": "ch3-l3.html"
+  },
+  {
+   "pid": "ch3-l4",
+   "unit": "1",
+   "title": "الدينامو والموتور الكهربي",
+   "file": "ch3-l4.json",
+   "page": "ch3-l4.html"
+  },
+  {
+   "pid": "ch3-l5",
+   "unit": "1",
+   "title": "المحول الكهربي",
+   "file": "ch3-l5.json",
+   "page": "ch3-l5.html"
+  },
+  {
+   "pid": "ch3-l6",
+   "unit": "1",
+   "title": "التيارات الدوامية",
+   "file": "ch3-l6.json",
+   "page": "ch3-l6.html"
+  },
+  {
+   "pid": "ch4-l1",
+   "unit": "1",
+   "title": "التيار المتردد والقيمة الفعالة",
+   "file": "ch4-l1.json",
+   "page": "ch4-l1.html"
+  },
+  {
+   "pid": "ch4-l2",
+   "unit": "1",
+   "title": "المكثف والملف في دائرة التيار المتردد",
+   "file": "ch4-l2.json",
+   "page": "ch4-l2.html"
+  },
+  {
+   "pid": "ch4-l3",
+   "unit": "1",
+   "title": "دائرة RLC على التوالي والرنين",
+   "file": "ch4-l3.json",
+   "page": "ch4-l3.html"
+  },
+  {
+   "pid": "ch4-l4",
+   "unit": "1",
+   "title": "القدرة في دوائر التيار المتردد",
+   "file": "ch4-l4.json",
+   "page": "ch4-l4.html"
+  },
+  {
+   "pid": "ch4-l5",
+   "unit": "1",
+   "title": "توصيل المكثفات",
+   "file": "ch4-l5.json",
+   "page": "ch4-l5.html"
+  },
+  {
+   "pid": "ch4-l6",
+   "unit": "1",
+   "title": "الدائرة المهتزة والأميتر الحراري",
+   "file": "ch4-l6.json",
+   "page": "ch4-l6.html"
   }
  ]
 }
