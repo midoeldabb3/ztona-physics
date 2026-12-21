@@ -32,7 +32,7 @@
       "n": 4,
       "title": "مثلث المعاوقة",
       "caption": "المقاومة والمفاعلتين مش بيجمعوا جمعًا عاديًا، لأنهم مش في نفس الطور. فبنجمعهم جمعًا اتجاهيًا.",
-      "svg": "<svg viewBox='0 0 320 190' role='img' aria-label='مثلث المعاوقة في دائرة RLC'><g class='draw'><path d='M60 150 H250' stroke='#16325c' stroke-width='2.4'/><path d='M250 150 V70' stroke='#c8871a' stroke-width='2.4'/><path d='M60 150 L250 70' stroke='#0ea5b7' stroke-width='2.4'/></g><g class='pop' style='animation-delay:.5s'><text x='150' y='168' text-anchor='middle' class='lbl'>R</text><text x='262' y='112' class='lbl' fill='#c8871a'>X_L − X_C</text><text x='130' y='100' text-anchor='middle' class='lbl' fill='#0ea5b7'>Z</text><text x='160' y='30' text-anchor='middle' class='lbl'>[[Z = √(R² + (X_L − X_C)²)]]</text></g></svg>",
+      "svg": "<svg viewBox='0 0 320 190' role='img' aria-label='مثلث المعاوقة في دائرة RLC'><g class='draw'><path d='M60 150 H250' stroke='#16325c' stroke-width='2.4'/><path d='M250 150 V70' stroke='#c8871a' stroke-width='2.4'/><path d='M60 150 L250 70' stroke='#0ea5b7' stroke-width='2.4'/></g><g class='pop' style='animation-delay:.5s'><text x='150' y='168' text-anchor='middle' class='lbl'>R</text><text x='256' y='112' text-anchor='end' class='lbl' fill='#c8871a'>X_L − X_C</text><text x='130' y='100' text-anchor='middle' class='lbl' fill='#0ea5b7'>Z</text><text x='160' y='30' text-anchor='middle' class='lbl'>[[Z = √(R² + (X_L − X_C)²)]]</text></g></svg>",
       "steps": [
        {
         "t": "في دائرة فيها مقاومة وملف ومكثف على التوالي، التيار واحد في الكل.",
@@ -105,7 +105,7 @@
       "n": 5,
       "title": "التيار أقصى عند تردد الرنين",
       "caption": "عند تردد معين، مفاعلة الملف بتساوي مفاعلة المكثف، فبيلغوا بعض، والتيار يوصل لأقصى قيمة.",
-      "svg": "<svg viewBox='0 0 320 190' role='img' aria-label='منحنى الرنين للتيار مع التردد'><g class='draw'><line x1='40' y1='150' x2='290' y2='150' stroke='#5a6a85' stroke-width='1.2'/><line x1='40' y1='150' x2='40' y2='30' stroke='#5a6a85' stroke-width='1.2'/><path d='M45 148 Q160 20 285 148' fill='none' stroke='#0ea5b7' stroke-width='2.4'/></g><g class='pop' style='animation-delay:.5s'><line x1='160' y1='150' x2='160' y2='55' stroke='#c8871a' stroke-width='1.2' stroke-dasharray='4 3'/><circle cx='160' cy='55' r='4' fill='#c8871a'/><text x='160' y='172' text-anchor='middle' class='lbl'>f_r</text><text x='290' y='172' text-anchor='end' class='lbl'>التردد</text><text x='16' y='40' class='lbl'>I</text><text x='170' y='48' class='lbl' fill='#c8871a'>أقصى تيار</text></g></svg>",
+      "svg": "<svg viewBox='0 0 320 190' role='img' aria-label='منحنى الرنين للتيار مع التردد'><g class='draw'><line x1='40' y1='150' x2='290' y2='150' stroke='#5a6a85' stroke-width='1.2'/><line x1='40' y1='150' x2='40' y2='30' stroke='#5a6a85' stroke-width='1.2'/><path d='M45 148 Q160 20 285 148' fill='none' stroke='#0ea5b7' stroke-width='2.4'/></g><g class='pop' style='animation-delay:.5s'><line x1='160' y1='150' x2='160' y2='55' stroke='#c8871a' stroke-width='1.2' stroke-dasharray='4 3'/><circle cx='160' cy='55' r='4' fill='#c8871a'/><text x='160' y='172' text-anchor='middle' class='lbl'>f_r</text><text x='292' y='172' text-anchor='start' class='lbl'>التردد</text><text x='16' y='40' class='lbl'>I</text><text x='170' y='48' class='lbl' fill='#c8871a'>أقصى تيار</text></g></svg>",
       "steps": [
        {
         "t": "كل ما نغير التردد، X_L و X_C بيتغيروا في اتجاهين متضادين.",

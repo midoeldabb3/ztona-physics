@@ -33,7 +33,7 @@
       "n": 4,
       "title": "ملف ومقاومة متغيرة",
       "caption": "لما التيار في الملف يتغير، الفيض اللي هو نفسه بيعمله بيتغير، فبيتولد فيه جهد مستحث يعارض التغير.",
-      "svg": "<svg viewBox='0 0 320 180' role='img' aria-label='دائرة ملف ومقاومة متغيرة ومفتاح'><g class='draw'><path d='M40 60 H110 M110 60 H200 M200 60 H280 V130 H40 V60' stroke='#16325c' stroke-width='1.8' fill='none'/><path d='M110 60 q12 -20 24 0 q12 -20 24 0 q12 -20 24 0' fill='none' stroke='#16325c' stroke-width='2'/><rect x='196' y='48' width='30' height='24' fill='#fff' stroke='#c8871a' stroke-width='1.6'/></g><g class='pop' style='animation-delay:.4s'><text x='146' y='32' text-anchor='middle' class='lbl'>ملف L</text><text x='211' y='40' text-anchor='middle' class='lbl' fill='#c8871a'>مقاومة متغيرة</text><text x='150' y='152' text-anchor='middle' class='lbl'>[[ε = − L ΔI / Δt]]</text></g></svg>",
+      "svg": "<svg viewBox='0 0 320 180' role='img' aria-label='دائرة ملف ومقاومة متغيرة ومفتاح'><g class='draw'><path d='M40 60 H110 M110 60 H200 M200 60 H280 V130 H40 V60' stroke='#16325c' stroke-width='1.8' fill='none'/><path d='M110 60 q12 -20 24 0 q12 -20 24 0 q12 -20 24 0' fill='none' stroke='#16325c' stroke-width='2'/><rect x='196' y='48' width='30' height='24' fill='#fff' stroke='#c8871a' stroke-width='1.6'/></g><g class='pop' style='animation-delay:.4s'><text x='120' y='26' text-anchor='middle' class='lbl'>ملف L</text><text x='240' y='40' text-anchor='middle' class='lbl' fill='#c8871a'>مقاومة متغيرة</text><text x='150' y='152' text-anchor='middle' class='lbl'>[[ε = − L ΔI / Δt]]</text></g></svg>",
       "steps": [
        {
         "t": "الملف بيعمل مجال لما يمر فيه تيار، والفيض اللي بيعمله بيعتمد على شدة التيار.",
