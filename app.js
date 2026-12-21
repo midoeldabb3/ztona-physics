@@ -600,7 +600,7 @@
     document.title = "امتحان · " + lesson.title;
     var top = el("div", "exam-top");
     top.innerHTML =
-      '<a class="back-link" href="#/unit/' + unit.id + '">→ ارجع للفصل</a>' +
+      '<a class="back-link" href="' + (LESSON ? "index.html" : "#/unit/" + unit.id) + '">→ ارجع للفصل</a>' +
       '<div class="exam-title"><span class="exam-kicker">امتحان الفصل · ' + lesson.num + "</span>" +
       "<h1>" + lesson.title + "</h1>" +
       "<p>" + ar(lesson.exam.length) + " سؤال اختياري · " + ar(examMinutes(lesson)) + " دقيقة</p></div>";
